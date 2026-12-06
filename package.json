@@ -20,13 +20,13 @@
     "test": "node --test"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/sitemap": "^3.7.6",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "@astrojs/sitemap": "^3.7.7",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^6.0.3"
   }
 }
