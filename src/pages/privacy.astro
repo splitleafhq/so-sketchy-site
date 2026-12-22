@@ -20,11 +20,16 @@ const effectiveDateLabel = 'December 22, 2026';
   <section>
     <h2>Analytics</h2>
     <p>
-      {APP_NAME} sends stats to <SiteLink href="https://telemetrydeck.com/privacy/" target="_blank" aria-label="TelemetryDeck privacy policy, opens in new tab">TelemetryDeck</SiteLink> only if you say yes when the app
-      first asks. Those stats cover how you use the app and the purchases you
-      make, along with crashes, errors and performance. They also include app
-      and device details such as your device model, OS version, region, App Store
-      country and language, and each install sends its own random ID with them.
+      {APP_NAME} sends stats to <SiteLink href="https://telemetrydeck.com/docs/guides/privacy-faq/" target="_blank" aria-label="TelemetryDeck privacy FAQ, opens in new tab">TelemetryDeck</SiteLink> only if you say yes. The app asks the first
+      time you open it, and your answer carries to your other devices through
+      iCloud. We use the stats to see what gets played, fix problems and
+      decide what to make next.
+    </p>
+    <p>
+      The stats cover how you use the app and the purchases you make, along
+      with crashes, errors and performance. They also include app and device
+      details such as your device model, OS version, region, App Store country
+      and language, and each install sends its own random ID with them.
     </p>
     <p>
       You can change your answer in the app's settings, and turning stats off
@@ -35,20 +40,29 @@ const effectiveDateLabel = 'December 22, 2026';
     </p>
     <p>
       TelemetryDeck has to protect that data the way this policy and Apple's
-      privacy rules require.
+      privacy rules require. It also publishes combined numbers from many
+      apps, like how common each device is, and may share them with partners.
     </p>
   </section>
 
   <section>
     <h2>Your data</h2>
     <p>
+      Your History, stats, waiting turns and some settings are kept on your
+      device and in your own iCloud, where we can't see them. Each turn you
+      send carries the drawing and the word inside the message.
+    </p>
+    <p>
       If you want to delete the game's data, open Settings in the game and go
-      to Privacy. Reset Data (This Device) clears this device, while Reset
-      Across All Devices also clears iCloud, so each of your other devices
-      clears the next time you open the game on it. Either reset gives that
-      device a new analytics
-      ID, but it doesn't delete analytics we've already received, and it
-      never touches your purchases.
+      to Privacy. Reset Data (This Device) clears this device, but data still
+      in iCloud can come back when another device syncs. Reset Across All
+      Devices also clears that data from iCloud, and each of your other
+      devices clears the next time you open the game on it.
+    </p>
+    <p>
+      Both keep your theme and your analytics answer. Either one gives that
+      device a new analytics ID, but it doesn't delete analytics we've already
+      received, and it never touches your purchases.
     </p>
   </section>
 
@@ -56,34 +70,52 @@ const effectiveDateLabel = 'December 22, 2026';
     <h2>Content reports</h2>
     <p>
       Content reports go out by email from your own mail account, so a report
-      carries your email address. Each one includes the reason you type,
-      along with the round ID, how many guesses were made, and the app
-      version and build. Once the word has been revealed, the report includes
-      the word and its word pack too. The drawing is attached only if you say
-      yes when the app asks, and you're free to send the report without it. We
-      use reports to review what was reported.
-    </p>
-    <p>
-      We keep report emails in the support inbox, and if you'd like one deleted, email <SiteLink href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</SiteLink> from the address that sent it.
+      carries your email address and the name on that account, if it has one.
+      Each one includes the reason you type, along with the round ID, how many
+      guesses were made, and the app version and build. Once the word has been
+      revealed, the report includes the word and its word pack too. The
+      drawing is attached only if you say yes when the app asks, and you're
+      free to send the report without it. You can read and change all of it
+      before you send. We use reports to review what was reported.
     </p>
   </section>
 
   <section>
-    <h2>Bug reports</h2>
+    <h2>Bug reports and other emails</h2>
     <p>
       Bug reports go out by email from your own mail account too, so they
-      carry your email address. Each one starts with the app version and
-      build, your device model and OS version. If the Shop or Tip Jar is
-      showing an error code, that's included as well, and the code covers
-      your connection type and App Store country. You can read and change
-      all of it before you send.
+      carry the same address and name. Each one starts with the app version
+      and build, your device model and OS version. If the Shop or Tip Jar is
+      showing an error code, that's included as well. The code covers what
+      went wrong, how long it took, which try it was, your connection type and
+      which App Store answered, including its country. You can read and change
+      all of it before you send. We use bug reports to find and fix problems.
+    </p>
+    <p>
+      Feature Requests, and Report a Problem in the app's Privacy settings,
+      open an email with only the app version and build filled in.
+    </p>
+    <p>
+      We keep the emails you send us with no set deletion date. If you'd like one deleted, email <SiteLink href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</SiteLink> from the address that sent it.
+    </p>
+  </section>
+
+  <section>
+    <h2>This website</h2>
+    <p>
+      This site has no analytics or ads. GitHub and Cloudflare host it, and
+      GitHub logs visitors' IP addresses for security. If you open a turn in
+      Messages on a Mac, it opens this site in a web browser, and the link
+      carries the drawing and the word in coded form. Our page doesn't save
+      them.
     </p>
   </section>
 
   <section>
     <h2>Tracking</h2>
     <p>
-      Nothing in {APP_NAME} tracks activity in other apps or on websites.
+      Nothing in {APP_NAME} tracks activity in other apps or on websites, and
+      we don't use your stats for ads.
     </p>
   </section>
 
