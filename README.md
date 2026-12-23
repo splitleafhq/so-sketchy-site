@@ -13,6 +13,8 @@ npm install
 npm run dev
 ```
 
+Run `git config core.hooksPath .githooks` once per clone. The pre-push hook then runs `scripts/check`, the same checks as CI, and a failed check stops the push.
+
 ## Pages
 
 - `/` home
@@ -20,3 +22,7 @@ npm run dev
 - `/support/` support
 - `/releases/` release notes rendered from `src/data/release-notes.json`, pushed from the app repo's release tool. 20 per page, continuing at `/releases/2/`
 - `/robots.txt`, `/sitemap-index.xml`, `/sitemap-0.xml` generated at build
+
+## License
+
+The code is MIT licensed; see [LICENSE.md](LICENSE.md). The text, images and other site content are © Sean Kennedy, all rights reserved.

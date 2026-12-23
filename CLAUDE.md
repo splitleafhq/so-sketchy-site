@@ -17,6 +17,7 @@ travels in iMessage URLs. The site must not leak it.
 ## Conventions
 
 - Vanilla CSS. Native nesting, `@layer`, logical properties.
+- Before writing or changing a test, read https://github.com/splitleafhq/.github/blob/main/docs/testing.md.
 - Internal route URLs carry a trailing slash (`trailingSlash: 'always'`).
 - Extension-bearing files (favicons, manifest, sitemaps, OG image) and the robots.txt `Disallow` prefix carry no trailing slash. `Disallow: /g` must still match the query-string fallback `/g?state=...`.
 
@@ -31,6 +32,8 @@ travels in iMessage URLs. The site must not leak it.
 
 Push `main`. GitHub Actions builds and deploys to Pages. Custom domain via
 `public/CNAME`. DNS and repo settings live outside the codebase.
+
+CI's `deploy-merged` job also starts `deploy.yml` after it auto-merges a Dependabot pull request, since a merge made by CI triggers no push run.
 
 ## Documentation
 
