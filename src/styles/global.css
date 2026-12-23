@@ -31,7 +31,7 @@
     --stone: #e6e2de;
     --ink: #1c1917;
     --ink-soft: #44403c;
-    --ink-muted: #8c827e;
+    --ink-muted: #746b67;
 
     --font-sans:
       ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
@@ -83,7 +83,7 @@
     inset-inline-start: 0.5rem;
     inset-block-start: 0.5rem;
     padding: 0.5rem 0.75rem;
-    background: var(--coral);
+    background: var(--coral-deep);
     color: #fff;
     font-weight: 600;
     text-decoration: none;
@@ -117,15 +117,10 @@
     align-items: center;
     gap: 0.625rem;
     text-decoration: none;
-    color: var(--coral);
+    color: var(--coral-deep);
     font-size: 1.125rem;
     font-weight: 800;
     letter-spacing: -0.02em;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--coral-deep);
-    }
   }
 
   .site-header__icon {
@@ -291,14 +286,13 @@
     }
 
     & a {
-      color: var(--coral);
+      color: var(--coral-deep);
       text-decoration: underline;
       text-decoration-color: color-mix(in srgb, var(--coral) 40%, transparent);
       text-underline-offset: 3px;
 
       &:hover,
       &:focus-visible {
-        color: var(--coral-deep);
         text-decoration-color: var(--coral);
       }
     }
