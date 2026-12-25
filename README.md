@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Run `git config core.hooksPath .githooks` once per clone. The pre-push hook then runs `scripts/check`, the same checks as CI, and a failed check stops the push.
+Run `scripts/check` before you push. It installs missing packages and runs the same checks as CI.
 
 ## Pages
 
