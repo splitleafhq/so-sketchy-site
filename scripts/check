@@ -1,14 +1,41 @@
 #!/bin/sh
-# Runs what CI runs; prints one line per step and exits nonzero if any step failed.
-status=0
+# Runs what CI runs: installs missing packages, then the quick steps, then the build and its tests.
+# Prints one line per step with its seconds, shows output only for a failure, and exits nonzero
+# if any step failed.
+cd "$(dirname "$0")/.." || exit 1
 export SITE_URL="${SITE_URL:-https://example.com}"
-for step in lint typecheck build test; do
-  if out=$(npm run --silent "$step" 2>&1); then
-    echo "ok   $step"
+status=0
+
+step() {
+  name=$1
+  shift
+  start=$(date +%s)
+  if out=$("$@" 2>&1); then
+    echo "ok   $name ($(($(date +%s) - start)) s)"
   else
-    echo "FAIL $step"
+    echo "FAIL $name ($(($(date +%s) - start)) s)"
     echo "$out"
     status=1
+    return 1
   fi
-done
+}
+
+# A new worktree has no packages, and a pull can leave them older than the lockfile.
+if ! [ node_modules/.package-lock.json -nt package-lock.json ]; then
+  step packages npm ci || exit 1
+fi
+
+step lint npm run --silent lint
+step typecheck npm run --silent typecheck
+if [ "$status" -ne 0 ]; then
+  echo "NOT RUN build, test"
+  exit 1
+fi
+
+# The tests read the built site.
+if step build npm run --silent build; then
+  step test npm run --silent test
+else
+  echo "NOT RUN test"
+fi
 exit $status
