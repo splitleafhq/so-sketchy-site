@@ -11,8 +11,8 @@ travels in iMessage URLs. The site must not leak it.
   is allowed for runtime-dynamic values that would rot if baked at build time.
 - Never render, log, or echo URL query params on any route.
 - Brand tokens mirror the app's default UX pack; see `docs/brand.md`.
-- `/g` is reserved for the iMessage fallback URL. When it ships it stays
-  `noindex`, no-referrer, and must not reflect any query param.
+- `/g` is the iMessage fallback URL. It stays `noindex`, no-referrer, and must
+  not reflect any query param.
 
 ## Conventions
 
@@ -23,7 +23,8 @@ travels in iMessage URLs. The site must not leak it.
 
 ## Architecture
 
-- Single layout: `src/layouts/Base.astro`. Owns head, meta, OG, favicons.
+- Layouts: `src/layouts/Base.astro` owns head, meta, OG, favicons. `Doc.astro`
+  and `Splash.astro` wrap it.
 - JSON-LD: `src/components/StructuredData.astro`. New schemas go here.
 - `SITE_URL` env required. Build and dev fail without it.
 - Release notes: content collection in `src/content.config.ts` over `src/data/release-notes.json`. The app repo's release tool overwrites that file; never edit or move it.
